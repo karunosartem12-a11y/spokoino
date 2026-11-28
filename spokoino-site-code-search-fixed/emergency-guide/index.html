@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Практический справочник действий в экстренных ситуациях.">
+  <title>Спокойно — справочник безопасности</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Спокойно — главная">
+      <span class="brand-mark">✚</span><span><strong>Спокойно</strong><small>Справочник безопасности</small></span>
+    </a>
+    <nav id="mainNav" aria-label="Основная навигация">
+      <a href="#catalog">Ситуации</a><a href="#checklist">Подготовка</a><a href="#quiz">Тест</a>
+    </nav>
+    <button id="menuToggle" class="icon-button menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> ПОНЯТНЫЕ ДЕЙСТВИЯ ВАЖНЕЕ ПАНИКИ</span>
+        <h1>В опасной ситуации<br><em>важен следующий шаг.</em></h1>
+        <p>Короткие инструкции, которые помогают сориентироваться, защитить себя и вызвать помощь.</p>
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Найти ситуацию: пожар, ожог, наводнение…" autocomplete="off"><kbd>⌘ K</kbd></label>
+        <p id="searchStatus" class="search-status" role="status" aria-live="polite" hidden></p>
+        <div class="hero-note"><span>✓</span> Сначала безопасность · Затем помощь · Потом детали</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="shield"><span>✚</span></div>
+        <div class="art-card card-top"><span class="mini-icon red">!</span><span><b>Сохраняй спокойствие</b><small>Оцени опасность вокруг</small></span></div>
+        <div class="art-card card-bottom"><span class="mini-icon green">✓</span><span><b>Действуй по шагам</b><small>При необходимости звони 112*</small></span></div>
+        <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div>
+      </div>
+    </section>
+
+    <section class="urgent-strip">
+      <div class="urgent-symbol">!</div>
+      <div><strong>Если опасность происходит прямо сейчас</strong><p>Отойди в безопасное место и позвони в местную экстренную службу. Номер 112 действует во многих странах Европы; проверь номер для своей страны заранее.</p></div>
+      <a href="#emergency-basics" class="text-link">Что сообщить диспетчеру <span>↗</span></a>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="section-heading">
+        <div><span class="eyebrow">БИБЛИОТЕКА ДЕЙСТВИЙ</span><h2>Что случилось?</h2><p>Выбери категорию или найди нужную инструкцию.</p></div>
+        <span id="resultCount" class="result-count">8 инструкций</span>
+      </div>
+      <div class="filters" id="filters" aria-label="Фильтр по категориям">
+        <button class="filter active" data-category="all">Все ситуации</button>
+        <button class="filter" data-category="fire">Пожар</button>
+        <button class="filter" data-category="medical">Здоровье</button>
+        <button class="filter" data-category="nature">Природа</button>
+        <button class="filter" data-category="safety">Личная безопасность</button>
+      </div>
+      <div id="cards" class="cards"></div>
+      <div id="emptyState" class="empty-state" hidden><span>⌕</span><h3>Ничего не найдено</h3><p>Попробуй изменить запрос или выбрать другую категорию.</p><button class="button secondary" id="resetSearch">Сбросить фильтры</button></div>
+    </section>
+
+    <section id="emergency-basics" class="dispatcher section">
+      <div class="dispatcher-copy"><span class="eyebrow">КОГДА НУЖНА ПОМОЩЬ</span><h2>Звони уверенно.<br><em>Говори по делу.</em></h2><p>Диспетчеру важно понять, где ты находишься и что произошло. Отвечай на вопросы и не завершай звонок, пока диспетчер не скажет.</p>
+        <ol class="call-steps"><li><span>01</span><div><b>Где?</b><small>Точный адрес, ориентиры, этаж, вход.</small></div></li><li><span>02</span><div><b>Что произошло?</b><small>Опиши опасность и число пострадавших, если знаешь.</small></div></li><li><span>03</span><div><b>Кто звонит?</b><small>Назови своё имя и отвечай на вопросы.</small></div></li></ol>
+      </div>
+      <div class="dispatcher-visual"><div class="signal-ring ring1"></div><div class="signal-ring ring2"></div><div class="phone-orb"><span>☎</span></div><div class="dispatch-caption"><span class="live-dot"></span><span><b>Спокойно и чётко</b><small>Не преувеличивай и не скрывай важные детали</small></span></div></div>
+    </section>
+
+    <section id="checklist" class="section prep-section">
+      <div class="section-heading"><div><span class="eyebrow">ЛУЧШЕ ПОДГОТОВИТЬСЯ ЗАРАНЕЕ</span><h2>Маленький план — большая польза</h2><p>Отметь пункты, которые уже выполнены. Отметки хранятся только в этой открытой странице.</p></div></div>
+      <div class="prep-grid">
+        <label class="prep-item"><input type="checkbox"><span class="prep-check">✓</span><span><b>Экстренные номера</b><small>Знаю номер помощи в своей стране и адрес своего дома.</small></span></label>
+        <label class="prep-item"><input type="checkbox"><span class="prep-check">✓</span><span><b>Контакты близких</b><small>Есть контакт человека, которому можно сообщить о происшествии.</small></span></label>
+        <label class="prep-item"><input type="checkbox"><span class="prep-check">✓</span><span><b>План выхода</b><small>Знаю безопасные выходы из дома и места встречи с семьёй.</small></span></label>
+        <label class="prep-item"><input type="checkbox"><span class="prep-check">✓</span><span><b>Аптечка и фонарь</b><small>Знаю, где лежат основные вещи для экстренной ситуации.</small></span></label>
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz-section">
+      <div class="quiz-intro"><span class="eyebrow">ПРОВЕРЬ СЕБЯ</span><h2>Что бы ты сделал?</h2><p>Небольшой тест поможет вспомнить базовые принципы безопасности.</p><div class="quiz-progress"><span id="progressBar"></span></div><small id="progressText">Вопрос 1 из 5</small></div>
+      <div class="quiz-panel" id="quizPanel"></div>
+    </section>
+
+
+    <section id="feedback" class="section feedback-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">ПОМОГИ СТАТЬ ЛУЧШЕ</span><h2>Отзывы и предложения</h2>
+          <p>Нашёл ошибку или хочешь предложить улучшение? Напиши — сообщение отправится автору через Telegram.</p>
+        </div>
+      </div>
+      <form id="feedbackForm" class="feedback-form">
+        <div class="feedback-fields">
+          <label class="feedback-label" for="feedbackType">Тип сообщения
+            <select id="feedbackType" name="type">
+              <option value="Отзыв">Отзыв</option>
+              <option value="Предложение">Предложение</option>
+              <option value="Нашёл ошибку">Нашёл ошибку</option>
+            </select>
+          </label>
+          <label class="feedback-label" for="feedbackRating">Оценка сайта
+            <select id="feedbackRating" name="rating">
+              <option value="5">★★★★★ — Отлично</option>
+              <option value="4">★★★★☆ — Хорошо</option>
+              <option value="3">★★★☆☆ — Нормально</option>
+              <option value="2">★★☆☆☆ — Есть проблемы</option>
+              <option value="1">★☆☆☆☆ — Плохо</option>
+              <option value="Не указана">Без оценки</option>
+            </select>
+          </label>
+        </div>
+        <label class="feedback-label" for="feedbackMessage">Твоё сообщение
+          <textarea id="feedbackMessage" name="message" rows="5" minlength="5" maxlength="1500" placeholder="Что можно улучшить? Не указывай личные данные." required></textarea>
+          <small class="feedback-hint">От 5 до 1500 символов. Не отправляй пароли, адреса и другую личную информацию.</small>
+        </label>
+        <label class="feedback-honeypot" aria-hidden="true">Оставь это поле пустым
+          <input type="text" id="feedbackWebsite" name="website" tabindex="-1" autocomplete="off">
+        </label>
+        <button class="button feedback-submit" type="submit" id="feedbackSubmit">Отправить отзыв ↗</button>
+        <p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
+        <p class="feedback-privacy">Отправляя сообщение, ты соглашаешься передать его автору сайта через Telegram. Имя и телефон не требуются.</p>
+      </form>
+    </section>
+
+    <section class="sources section">
+      <div><span class="eyebrow">ВАЖНО ЗНАТЬ</span><h2>Справочник — не замена специалистам</h2><p>Инструкции дают общие ориентиры и не учитывают все обстоятельства. Следуй указаниям экстренных служб и официальных местных органов.</p></div>
+      <div class="source-list"><div><span>01</span><b>Проверяй местные рекомендации</b><small>Номера служб, правила эвакуации и порядок действий отличаются по странам.</small></div><div><span>02</span><b>Не подвергай себя опасности</b><small>Не возвращайся в опасную зону ради вещей и не пытайся быть спасателем без подготовки.</small></div><div><span>03</span><b>Обновляй знания</b><small>Медицинские рекомендации могут меняться. Для первой помощи проходи обучение у квалифицированных специалистов.</small></div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">✚</span><span><strong>Спокойно</strong><small>Справочник безопасности</small></span></a><span>Учись заранее. Действуй безопасно.</span><a href="#feedback">Оставить отзыв</a><a href="#catalog">К инструкциям ↑</a></footer>
+
+  <dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="closeDialog" aria-label="Закрыть">×</button><div id="detailContent"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
