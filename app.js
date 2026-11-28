@@ -99,7 +99,7 @@ mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () 
 
 
 // Feedback delivery: set this to your deployed Cloudflare Worker URL.
-const FEEDBACK_ENDPOINT = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const FEEDBACK_ENDPOINT = "https://spokoino-feedback.karunosartem12.workers.dev";
 const feedbackForm = document.querySelector("#feedbackForm");
 if (feedbackForm) {
   feedbackForm.addEventListener("submit", async (event) => {
