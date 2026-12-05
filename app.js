@@ -99,7 +99,7 @@ mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () 
 
 
 // Feedback delivery: set this to your deployed Cloudflare Worker URL.
-const FEEDBACK_ENDPOINT = "https://spokoino-feedback.karunosartem12.workers.dev";
+const FEEDBACK_ENDPOINT = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
 const feedbackForm = document.querySelector("#feedbackForm");
 if (feedbackForm) {
   feedbackForm.addEventListener("submit", async (event) => {
@@ -145,5 +145,95 @@ if (feedbackForm) {
       submit.disabled = false;
       submit.textContent = "Отправить отзыв ↗";
     }
+  });
+}
+
+// Детские подсказки: отдельное окошко с иллюстрацией и понятными шагами для каждой карточки.
+const kidsHints = {
+  store: {
+    title: "Потерялся в магазине?",
+    lead: "Не пугайся. Остановись — взрослые помогут тебя найти.",
+    artLabel: "Ребёнок обращается за помощью к сотруднику магазина",
+    art: `<svg viewBox="0 0 520 220" role="img" aria-label="Ребёнок обращается за помощью к сотруднику магазина"><rect width="520" height="220" rx="18" fill="#E8F2FF"/><rect x="34" y="35" width="452" height="155" rx="15" fill="#fff"/><rect x="55" y="57" width="115" height="112" rx="8" fill="#F8DFA8"/><path d="M55 91h115" stroke="#E8C77F" stroke-width="7"/><circle cx="270" cy="82" r="23" fill="#E9B58D"/><path d="M247 80q2-32 27-29 23 3 21 32-12-12-24-12-11 11-24 9" fill="#5B4B45"/><path d="M237 180q0-67 33-67t33 67" fill="#69A98A"/><circle cx="390" cy="82" r="22" fill="#F0C39E"/><path d="M368 80q2-29 25-27 20 2 19 29-10-9-21-9-10 9-23 7" fill="#654B40"/><path d="M358 180q0-62 32-62t32 62" fill="#7197DB"/><rect x="346" y="28" width="100" height="30" rx="8" fill="#5B8BD6"/><text x="396" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">ПОМОЩЬ</text><path d="M302 131q25-18 46 0" fill="none" stroke="#F0BD4D" stroke-width="5" stroke-linecap="round"/></svg>`,
+    steps: [
+      ["Остановись в безопасном месте","Не выбегай на улицу и не ищи выход самостоятельно. Оставайся внутри магазина там, где есть люди."],
+      ["Обратись к сотруднику или охраннику","Подойди к кассе или стойке информации. Скажи: «Я потерялся. Помогите найти моего взрослого»."],
+      ["Попроси связаться с близкими","Попроси сотрудника позвонить родителю или взрослому, с которым ты пришёл."],
+      ["Дождись близких рядом с сотрудником","Оставайся в людном месте магазина и следуй помощи сотрудника."]
+    ],
+    warning: "Не уходи из магазина с незнакомым человеком и не выходи искать близких самостоятельно."
+  },
+  home: {
+    title: "Дома одному",
+    lead: "Главное — оставайся в безопасности и держи связь с близким взрослым.",
+    artLabel: "Дом с закрытой дверью и телефоном для связи",
+    art: `<svg viewBox="0 0 520 220" role="img" aria-label="Дом с закрытой дверью и телефоном для связи"><rect width="520" height="220" rx="18" fill="#FFF2DE"/><circle cx="425" cy="45" r="23" fill="#F5C85D"/><path d="M88 102l126-78 126 78" fill="none" stroke="#C47D4A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><rect x="112" y="98" width="204" height="95" rx="10" fill="#F4A66B"/><rect x="193" y="129" width="48" height="64" rx="5" fill="#94634F"/><circle cx="230" cy="162" r="3" fill="#F9D56E"/><rect x="130" y="119" width="42" height="36" rx="5" fill="#D8F1FF"/><path d="M151 119v36m-21-18h42" stroke="#fff" stroke-width="3"/><rect x="365" y="87" width="72" height="112" rx="13" fill="#6C8FD5" stroke="#fff" stroke-width="5"/><rect x="374" y="101" width="54" height="78" rx="5" fill="#E8F4FF"/><path d="M388 141q13-15 26 0" fill="none" stroke="#6C8FD5" stroke-width="5" stroke-linecap="round"/><circle cx="401" cy="188" r="4" fill="#fff"/></svg>`,
+    steps: [
+      ["Закрой дверь на замок","Не открывай дверь, если кто-то звонит или стучит. Даже если человек говорит, что он знакомый."],
+      ["Не сообщай незнакомым, что ты один","По телефону или в домофон можно сказать: «Сейчас позвать взрослого не могу. Перезвоните позже»."],
+      ["Свяжись с близким взрослым","Позвони родителю, опекуну или другому взрослому, которому доверяешь, и следуй его советам."],
+      ["Если стало опасно — позови помощь","Если кто-то пытается попасть внутрь или случилась другая срочная опасность, позвони в местную экстренную службу."]
+    ],
+    warning: "Не открывай дверь незнакомым людям, не выходи из дома к ним и не трогай опасные приборы."
+  },
+  walk: {
+    title: "Потерялся на прогулке",
+    lead: "Если отстал от взрослых или группы, не уходи искать их наугад.",
+    artLabel: "Ребёнок на прогулке рядом с безопасным местом и телефоном",
+    art: `<svg viewBox="0 0 520 220" role="img" aria-label="Иллюстрация прогулки с деревьями, дорожкой и ребёнком"><rect width="520" height="220" rx="18" fill="#E8F7EA"/><circle cx="440" cy="42" r="25" fill="#F5C85D"/><path d="M0 164q100-42 200 0t320 0v56H0z" fill="#83C89B"/><path d="M212 220q-20-62 42-112 52 50 38 112" fill="#E9D1A5"/><rect x="80" y="82" width="18" height="96" rx="7" fill="#94684E"/><circle cx="89" cy="66" r="42" fill="#63AF83"/><rect x="370" y="90" width="16" height="88" rx="7" fill="#94684E"/><circle cx="378" cy="72" r="38" fill="#72BE8D"/><circle cx="255" cy="91" r="17" fill="#E9B58D"/><path d="M239 90q2-23 20-21 17 2 17 23-10-8-19-7-8 7-18 5" fill="#624B43"/><path d="M231 157q0-48 24-48t24 48" fill="#6C92D8"/><path d="M243 155l-13 30m38-30 13 30" stroke="#526D9A" stroke-width="9" stroke-linecap="round"/></svg>`,
+    steps: [
+      ["Остановись в безопасном месте","Не переходи дорогу и не уходи в незнакомое место. Останься там, где тебя могут заметить."],
+      ["Позови сопровождающего","Громко позови взрослого, с которым гуляешь. Если рядом есть сотрудник парка или охрана, обратись к ним."],
+      ["Попроси помощи у надёжного взрослого","Можно обратиться к сотруднику в форме, охраннику или взрослому с детьми. Попроси помочь позвонить близким."],
+      ["Жди в безопасном людном месте","Не уходи с незнакомцем. Если рядом нет надёжного взрослого или тебе страшно, позвони близкому или в экстренную службу."]
+    ],
+    warning: "Не пытайся догнать группу через дорогу, парковку или незнакомые дворы. Не уходи с человеком, которого не знаешь."
+  },
+  help: {
+    title: "Нужна помощь?",
+    lead: "Ты можешь попросить о помощи. Не нужно справляться с трудной ситуацией в одиночку.",
+    artLabel: "Телефон, сердце и символ помощи",
+    art: `<svg viewBox="0 0 520 220" role="img" aria-label="Телефон и большое сердце как символ просьбы о помощи"><rect width="520" height="220" rx="18" fill="#FCEBF0"/><path d="M175 165S66 105 91 55q23-39 84 11 61-50 84-11 25 50-84 110" fill="#F08E9C"/><rect x="320" y="37" width="94" height="151" rx="17" fill="#6C8FD5" stroke="#fff" stroke-width="6"/><rect x="332" y="52" width="70" height="112" rx="7" fill="#E8F4FF"/><circle cx="367" cy="176" r="5" fill="#fff"/><path d="M350 102q17-21 34 0-17 24-34 0" fill="none" stroke="#6C8FD5" stroke-width="5" stroke-linecap="round"/><path d="M55 35l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#F2C34D"/></svg>`,
+    steps: [
+      ["Найди взрослого, которому доверяешь","Обратись к родителю, учителю, опекуну, сотруднику школы или другому знакомому взрослому."],
+      ["Скажи прямо, что произошло","Расскажи, где ты находишься, что случилось и какая помощь нужна. Можно сказать: «Мне нужна помощь»."],
+      ["Если опасность срочная — звони в экстренную службу","Позвони по местному номеру экстренной помощи (например, 112 там, где он действует) или попроси взрослого сделать это."],
+      ["Оставайся в безопасном месте","Следуй указаниям надёжного взрослого или диспетчера. Не возвращайся туда, где тебе угрожает опасность."]
+    ],
+    warning: "Если один взрослый не помог или не услышал тебя, обратись к другому надёжному взрослому или в экстренную службу при непосредственной опасности."
+  }
+};
+const kidsHintDialog = document.querySelector("#kidsHintDialog");
+const kidsHintContent = document.querySelector("#kidsHintContent");
+const closeKidsHint = document.querySelector("#closeKidsHint");
+function openKidsHint(key) {
+  const hint = kidsHints[key];
+  if (!hint || !kidsHintDialog || !kidsHintContent) return;
+  kidsHintContent.innerHTML = `
+    <span class="kids-label">ПАМЯТКА ДЛЯ ДЕТЕЙ</span>
+    <h2 id="kidsHintTitle">${hint.title}</h2>
+    <p class="kids-dialog-lead">${hint.lead}</p>
+    <div class="lost-store-illustration">${hint.art}</div>
+    <h3 class="kids-steps-heading">Что делать?</h3>
+    <ol class="kids-action-steps">${hint.steps.map(([title, text], i) => `<li><span>${i + 1}</span><div><b>${title}</b><p>${text}</p></div></li>`).join("")}</ol>
+    <div class="kids-dialog-warning"><b>Запомни:</b> ${hint.warning}</div>
+    <p class="kids-dialog-foot">Обсуди эту памятку с родителем, опекуном или учителем заранее.</p>`;
+  kidsHintDialog.showModal();
+}
+document.querySelectorAll(".kids-card").forEach((card, index) => {
+  const keys = ["store", "home", "walk", "help"];
+  const key = keys[index];
+  if (!key) return;
+  const button = document.createElement("button");
+  button.className = "kids-open-button";
+  button.type = "button";
+  button.innerHTML = `Посмотреть, что делать <span aria-hidden="true">→</span>`;
+  button.addEventListener("click", () => openKidsHint(key));
+  card.appendChild(button);
+});
+if (closeKidsHint && kidsHintDialog) {
+  closeKidsHint.addEventListener("click", () => kidsHintDialog.close());
+  kidsHintDialog.addEventListener("click", event => {
+    if (event.target === kidsHintDialog) kidsHintDialog.close();
   });
 }
