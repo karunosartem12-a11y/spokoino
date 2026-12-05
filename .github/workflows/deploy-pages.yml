@@ -1,0 +1,90 @@
+name: Deploy Spokoino to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Apply final site adjustments
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          index = Path("index.html")
+          html = index.read_text(encoding="utf-8")
+          kids_marker = '    <section id="kids" class="kids-section section">'
+          catalog_marker = '    <section id="catalog" class="section">'
+          after_catalog_marker = '    </section>\n\n    <section id="emergency-basics"'
+
+          if kids_marker in html and catalog_marker in html:
+              kids_start = html.index(kids_marker)
+              catalog_start = html.index(catalog_marker)
+              if kids_start < catalog_start:
+                  kids_end = html.index('    </section>', kids_start) + len('    </section>')
+                  kids_section = html[kids_start:kids_end]
+                  html = html[:kids_start] + html[kids_end:]
+                  catalog_start = html.index(catalog_marker)
+                  catalog_end = html.index(after_catalog_marker, catalog_start)
+                  insert_at = catalog_end + len('    </section>\n\n')
+                  html = html[:insert_at] + kids_section + '\n\n' + html[insert_at:]
+                  index.write_text(html, encoding="utf-8")
+
+          app = Path("app.js")
+          js = app.read_text(encoding="utf-8")
+          placeholder = 'const FEEDBACK_ENDPOINT = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";'
+          connected = 'const FEEDBACK_ENDPOINT = "https://spokoino-feedback.karunosartem12.workers.dev/";'
+          if placeholder in js:
+              js = js.replace(placeholder, connected)
+              app.write_text(js, encoding="utf-8")
+          elif connected not in js:
+              raise SystemExit("Не найдено место настройки адреса формы отзывов.")
+          PY
+
+      - name: Commit updated source files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html app.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Finalize site layout and connect feedback endpoint"
+            git push
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare site artifact
+        run: |
+          mkdir -p public
+          cp index.html styles.css app.js public/
+          touch public/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
