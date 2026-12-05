@@ -92,3 +92,62 @@ button, .filter, .card-action, .icon-button { min-height: 44px; }
 .feedback-status.error{color:var(--danger)}
 .feedback-privacy{margin:14px 0 0}
 @media(max-width:600px){.feedback-form{padding:18px}.feedback-fields{grid-template-columns:1fr;gap:0}.feedback-submit{width:100%;min-height:48px}}
+
+
+/* Детский раздел */
+.kids-section { background:#f7fbff; color:#26364b; }
+.kids-section .section-heading p { color:#65758a; }
+.kids-section .eyebrow { color:#527ac4; }
+.kids-section h2 em { color:#5685d7; }
+.kids-welcome { display:grid; grid-template-columns:1fr .8fr; align-items:center; gap:20px; padding:24px 30px; border-radius:24px; background:linear-gradient(115deg,#e4f2ff,#f1f8ff 60%,#fff5df); overflow:hidden; }
+.kids-welcome-copy { max-width:470px; }
+.kids-label { display:inline-block; padding:6px 10px; border-radius:100px; background:#fff; color:#527ac4; font-size:9px; font-weight:850; letter-spacing:1px; }
+.kids-welcome h3 { margin:13px 0 8px; font-size:clamp(23px,3vw,34px); line-height:1.15; letter-spacing:-.8px; color:#2d4669; }
+.kids-welcome p { margin:0; color:#61748d; font-size:13px; max-width:420px; }
+.kids-welcome-art { width:100%; max-height:190px; }
+.kids-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; margin-top:20px; }
+.kids-card { min-width:0; padding:12px 12px 18px; border:1px solid #e4ebf3; border-radius:19px; background:#fff; box-shadow:0 8px 24px #29466b0a; }
+.kids-picture { height:130px; display:grid; place-items:center; border-radius:13px; overflow:hidden; }
+.kids-picture svg { width:100%; height:100%; }
+.kids-picture-blue { background:#e8f2ff; }
+.kids-picture-yellow { background:#fff3dc; }
+.kids-picture-green { background:#e6f6eb; }
+.kids-picture-pink { background:#ffedf0; }
+.kids-card h3 { margin:14px 3px 6px; color:#30435e; font-size:15px; letter-spacing:-.2px; }
+.kids-card p { margin:0 3px; color:#68788c; font-size:11px; line-height:1.6; }
+.kids-note { margin:18px 0 0; padding:14px 17px; border-radius:14px; background:#fff4d9; color:#705b2d; font-size:11px; }
+.kids-note span { margin-right:6px; }
+@media(max-width:1000px) { .kids-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) {
+  .kids-welcome { grid-template-columns:1fr; padding:22px; gap:0; }
+  .kids-welcome-art { max-height:150px; }
+  .kids-grid { gap:10px; }
+  .kids-card { padding:9px 9px 14px; }
+  .kids-picture { height:110px; }
+  .kids-card h3 { font-size:13px; }
+  .kids-card p { font-size:10px; }
+}
+@media(max-width:390px) { .kids-grid { grid-template-columns:1fr; } .kids-picture { height:145px; } }
+
+/* Детская памятка: открывается по нажатию на карточку */
+.kids-open-button{display:flex;align-items:center;justify-content:space-between;width:calc(100% - 6px);margin:13px 3px 0;padding:10px 12px;border:0;border-radius:11px;background:#e8f1ff;color:#315f9e;font-size:11px;font-weight:800;text-align:left;transition:background .15s,transform .15s}
+.kids-open-button:hover{background:#d9e9ff;transform:translateY(-1px)}
+.kids-open-button span{font-size:18px}
+.kids-dialog{width:min(650px,calc(100% - 24px));padding:25px;background:#fff;color:#30435e;border-color:#dce7f3}
+.kids-dialog .dialog-close{background:#f0f5fb;color:#405675;border-color:#dce7f3}
+.kids-dialog-content{clear:both}
+.kids-dialog-content h2{margin:14px 42px 7px 0;font-size:clamp(25px,4vw,34px);line-height:1.13;color:#2d4669}
+.kids-dialog-lead{color:#657890;font-size:13px;margin:0 0 14px}
+.lost-store-illustration{overflow:hidden;border-radius:17px;margin:14px 0 20px;background:#e8f2ff}
+.lost-store-illustration svg{display:block;width:100%;height:auto}
+.kids-action-steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.kids-action-steps li{display:grid;grid-template-columns:31px 1fr;gap:11px;align-items:start}
+.kids-action-steps li>span{display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:#e8f1ff;color:#3768a8;font-size:12px;font-weight:900}
+.kids-action-steps b{display:block;color:#30435e;font-size:13px;margin:2px 0 3px}
+.kids-action-steps p{margin:0;color:#657890;font-size:12px;line-height:1.5}
+.kids-dialog-warning{margin-top:17px;padding:13px 15px;border-radius:12px;background:#fff3d9;color:#725b2d;font-size:12px;line-height:1.5}
+.kids-dialog-foot{margin:13px 0 0;color:#8290a1;font-size:10px}
+@media(max-width:500px){.kids-dialog{padding:18px}.kids-dialog-content h2{font-size:25px}.kids-action-steps p{font-size:11px}.lost-store-illustration{margin-bottom:16px}}
+
+.kids-steps-heading{margin:18px 0 12px;color:#30435e;font-size:16px}
+.kids-card .kids-open-button{margin-top:auto}
